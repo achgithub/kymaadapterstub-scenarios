@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "name": "SFTP to OData - File Pickup and Write",
+  "description": "Stubs an SFTP source and OData target. CPI polls the SFTP stub for inbound files, transforms the payload, fetches a CSRF token from the OData stub, then POSTs the data. Pair sftp-ok + odata-write-ok for the happy path, or swap in the error variants to test CPI error handling.",
+  "adapters": [
+    {
+      "name": "sftp-ok",
+      "type": "SFTP",
+      "behavior_mode": "success",
+      "config": {
+        "files": [
+          {
+            "name": "/inbound/order-001.xml",
+            "content": "<?xml version=\"1.0\"?><Order><OrderNumber>PO-12345</OrderNumber><Vendor>ACME Corp</Vendor><Items><Item><SKU>WIDGET-A</SKU><Qty>100</Qty><Price>49.99</Price></Item></Items><Total>4999.00</Total><Currency>EUR</Currency></Order>"
+          }
+        ],
+        "auth_mode": "success"
+      },
+      "credentials": {
+        "username": "cpiuser",
+        "password": "cpipass"
+      }
+    },
+    {
+      "name": "sftp-err",
+      "type": "SFTP",
+      "behavior_mode": "failure",
+      "config": {
+        "files": [],
+        "auth_mode": "failure"
+      },
+      "credentials": {
+        "username": "cpiuser",
+        "password": "cpipass"
+      }
+    },
+    {
+      "name": "odata-write-ok",
+      "type": "OData",
+      "behavior_mode": "success",
+      "config": {
+        "status_code": 201,
+        "response_body": "<?xml version=\"1.0\" encoding=\"utf-8\"?><entry xmlns=\"http://www.w3.org/2005/Atom\" xmlns:d=\"http://schemas.microsoft.com/ado/2007/08/dataservices\" xmlns:m=\"http://schemas.microsoft.com/ado/2007/08/dataservices/metadata\"><content type=\"application/xml\"><m:properties><d:OrderID>ORD-20240401-001</d:OrderID><d:Status>Created</d:Status></m:properties></content></entry>",
+        "response_headers": {
+          "Content-Type": "application/atom+xml",
+          "DataServiceVersion": "2.0"
+        }
+      }
+    },
+    {
+      "name": "odata-write-err",
+      "type": "OData",
+      "behavior_mode": "failure",
+      "config": {
+        "status_code": 400,
+        "response_body": "<?xml version=\"1.0\" encoding=\"utf-8\"?><error xmlns=\"http://schemas.microsoft.com/ado/2007/08/dataservices/metadata\"><code>ValidationError</code><message xml:lang=\"en\">Required field OrderNumber is missing or invalid.</message></error>",
+        "response_headers": {
+          "Content-Type": "application/xml"
+        }
+      }
+    }
+  ]
+}

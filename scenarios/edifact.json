@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "EDIFACT - Order Processing",
-  "description": "Stubs an EDI endpoint. edi-ok auto-detects EDIFACT or X12 and returns the appropriate ACK. edi-err returns a processing error.",
+  "description": "Stubs an EDI endpoint. edi-ok auto-detects EDIFACT or X12 and returns the appropriate ACK with configured sender/receiver IDs. edi-err returns a processing error.",
   "adapters": [
     {
       "name": "edi-ok",
@@ -10,6 +10,8 @@
       "config": {
         "status_code": 200,
         "edi_standard": "",
+        "edi_sender_id": "STUBSND",
+        "edi_receiver_id": "STUBRCV",
         "response_body": "",
         "response_headers": {}
       }
@@ -21,6 +23,8 @@
       "config": {
         "status_code": 500,
         "edi_standard": "",
+        "edi_sender_id": "STUBSND",
+        "edi_receiver_id": "STUBRCV",
         "response_body": "PROCESSING_ERROR: EDI message rejected by backend system",
         "response_headers": {
           "Content-Type": "text/plain"

@@ -6,6 +6,7 @@
     "scenarios/soap.json",
     "scenarios/xi.json",
     "scenarios/sftp.json",
+    "scenarios/sftp-odata.json",
     "scenarios/as2.json",
     "scenarios/as4.json",
     "scenarios/edifact.json",
